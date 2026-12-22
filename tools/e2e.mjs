@@ -7,11 +7,14 @@
  *
  * It plays through the feed as a phone and as a desktop, and checks the rules
  * of the blueprint: card states, the gesture rule, three live iframes at most,
- * the Back button, local scores, keyboard control, pages, and the event endpoint.
+ * the Back button, local scores, keyboard control, pages, and the events.
  */
 import { chromium, devices, webkit } from 'playwright';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { readCounts } from '../api/_lib/counts.js';
+import { buildFeed } from '../api/_lib/scoring.js';
+import { FAKE_KEY, fakeTrimStats } from './lib/fake-trimstats.mjs';
 import { ROOT } from './lib/games.mjs';
 import { serveSite } from './serve.mjs';
 
@@ -19,6 +22,8 @@ const shots = process.argv.includes('--shots');
 const shotDir = path.join(ROOT, 'tools/.tmp/e2e');
 if (shots) await fs.mkdir(shotDir, { recursive: true });
 
+// A test run never reads the real TrimStats: with no key, feed.json has no scores.
+delete process.env.TRIMSTATS_API_KEY;
 const server = await serveSite(0);
 // `--webkit` runs the same tests in the engine of Safari. Install it one time: npx playwright install webkit
 const useWebkit = process.argv.includes('--webkit');
@@ -26,7 +31,9 @@ const browser = await (useWebkit ? webkit : chromium).launch();
 const PHONE = devices[useWebkit ? 'iPhone 14' : 'Pixel 7'];
 
 // The analytics script comes from another server. Each test browser gets an empty
-// script in its place, so a test run sends nothing to the real service.
+// script in its place, so a test run sends nothing to the real service. The events
+// of the feed then stay in the list that waits for that script, where a test can
+// read them.
 const ANALYTICS = 'https://collect.trimstats.com/';
 const analyticsRequests = [];
 const newContext = browser.newContext.bind(browser);
@@ -38,6 +45,10 @@ browser.newContext = async (options) => {
   });
   return context;
 };
+/** The events that the page gave to TrimStats, oldest first. */
+const sentEvents = (page) =>
+  page.evaluate(() => Array.from(window.trimstats?.q ?? [], (call) => ({ command: call[0], name: call[1], props: call[2] ?? {} })));
+
 const results = [];
 let current = '';
 
@@ -129,21 +140,6 @@ async function phone() {
   const context = await browser.newContext({ ...PHONE });
   const page = await context.newPage();
   const errors = watchErrors(page);
-  // Keep a copy of each batch that the page sends with sendBeacon.
-  await page.addInitScript(() => {
-    const sent = [];
-    Object.defineProperty(window, '__sent', { value: sent });
-    const original = navigator.sendBeacon.bind(navigator);
-    navigator.sendBeacon = (url, data) => {
-      if (data instanceof Blob) data.text().then((t) => sent.push(t));
-      else sent.push(String(data));
-      return original(url, data);
-    };
-  });
-  let accepted = 0;
-  page.on('response', (r) => {
-    if (r.url().endsWith('/api/events') && r.status() === 204) accepted++;
-  });
 
   const t0 = Date.now();
   await page.goto(server.origin + '/');
@@ -261,21 +257,31 @@ async function phone() {
   await page.waitForTimeout(400);
   check(await page.evaluate(() => JSON.parse(localStorage.getItem('tc:v1')).muted === true), 'Mute is kept in local storage');
 
-  // Events leave in batches, and the last one when the page hides.
-  await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
-  await page.waitForTimeout(400);
-  const batches = (await page.evaluate(() => window.__sent)).map((t) => JSON.parse(t));
-  const events = batches.flatMap((b) => b.events);
-  check(batches.length > 0 && events.length > 0, 'the feed sends batches of events', `${batches.length} batches, ${events.length} events`);
-  check(accepted > 0, 'the event endpoint accepts the batches of the feed', String(accepted));
-  const types = new Set(events.map((e) => e.t));
-  check(['impression', 'start', 'gameover', 'replay', 'skip', 'next', 'like'].every((t) => types.has(t)), 'the batches have the event types of the blueprint', [...types].join(', '));
-  check(batches.every((b) => /^[0-9a-f]{16}$/.test(b.sid) && Object.keys(b).sort().join() === 'dsf,events,fresh,sid,vd'), 'a batch carries a random session value and no ID', Object.keys(batches[0] ?? {}).join());
-  check(batches.filter((b) => b.fresh).length === 1, 'one batch only marks the start of the visit');
-  const firstStart = events.find((e) => e.t === 'start');
-  check(firstStart?.slot === 1 && firstStart.n === 1 && events.find((e) => e.t === 'impression')?.slot === 1, 'the first impression and the first start carry slot 1', JSON.stringify(firstStart));
-  const over = events.find((e) => e.t === 'gameover');
-  check(over && Number.isInteger(over.sb) && !('score' in over), 'a score leaves as a range, not as a number', JSON.stringify(over));
+  // Each event goes to TrimStats as a custom event: a name and a few properties.
+  const events = await sentEvents(page);
+  check(events.length > 0 && events.every((e) => e.command === 'event' && typeof e.name === 'string'), 'the feed gives its events to TrimStats', `${events.length} events`);
+  const names = new Set(events.map((e) => e.name));
+  check(['impression', 'start', 'gameover', 'replay', 'skip', 'next', 'like'].every((n) => names.has(n)), 'the events have the names of the blueprint', [...names].join(', '));
+  const known = /^(game|slot|nth|wait|score_band|lasted_\d+s|state|on_card|fast_game|method|kind|result|minute|days_since_first|visit_days)$/;
+  const other = events.flatMap((e) => Object.keys(e.props).filter((k) => !known.test(k)));
+  check(other.length === 0, 'an event carries a game, a state or a range, and no ID', other.join());
+  const sessions = events.filter((e) => e.name === 'session');
+  check(sessions.length === 1 && sessions[0].props.days_since_first === '0' && sessions[0].props.visit_days === '1', 'one event marks the start of the visit', JSON.stringify(sessions));
+  const firstStart = events.find((e) => e.name === 'start');
+  check(firstStart?.props.slot === 1 && firstStart.props.nth === 1 && events.find((e) => e.name === 'impression')?.props.slot === 1, 'the first impression and the first start carry slot 1', JSON.stringify(firstStart));
+  const over = events.find((e) => e.name === 'gameover');
+  check(over && Number.isInteger(over.props.score_band) && !('score' in over.props), 'a score leaves as a range, not as a number', JSON.stringify(over));
+
+  // The same events, counted the way TrimStats counts them, give feed.json its scores.
+  {
+    const trimstats = fakeTrimStats(events);
+    const { games } = await readCounts({ key: FAKE_KEY, site: '00000000-0000-0000-0000-000000000000' }, [first, second, third]);
+    trimstats.restore();
+    const { feed } = buildFeed(games, {}, () => 0.5);
+    check(games[first].imp === 1 && games[first].start === 1 && games[first].over === 1 && games[first].replay === 1, 'the counts of the first game come from its events', JSON.stringify(games[first]));
+    check(games[second].start === 1 && games[second].over === 1 && games[third].like === 1, 'the counts of the other games come from their events', `${JSON.stringify(games[second])} ${JSON.stringify(games[third])}`);
+    check(feed.games[first].plays === 2 && feed.games[third].plays === 0, 'the scores count the plays of each game', JSON.stringify(feed.games));
+  }
 
   // A reload opens the game of the address, and the liked game and best score are still there.
   await page.reload();
@@ -405,24 +411,12 @@ async function special() {
     const context = await browser.newContext({ ...PHONE });
     const page = await context.newPage();
     await page.clock.install();
-    await page.addInitScript(() => {
-      const sent = [];
-      Object.defineProperty(window, '__sent', { value: sent });
-      const original = navigator.sendBeacon.bind(navigator);
-      navigator.sendBeacon = (url, data) => {
-        if (data instanceof Blob) data.text().then((t) => sent.push(t));
-        return original(url, data);
-      };
-    });
     await page.goto(server.origin + '/');
     await waitState(page, 'preview');
     await page.clock.runFor(130_000);
     await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
     await page.clock.runFor(500);
-    const marks = (await page.evaluate(() => window.__sent))
-      .flatMap((t) => JSON.parse(t).events)
-      .filter((e) => e.t === 'time')
-      .map((e) => e.m);
+    const marks = (await sentEvents(page)).filter((e) => e.name === 'time').map((e) => e.props.minute);
     check(marks.join() === '1,2', 'the tab reports each minute mark of the session one time', marks.join());
     await context.close();
   }
@@ -684,13 +678,6 @@ async function pages() {
 
   const feed = await get('/feed.json');
   check(feed.status() === 200 && typeof (await feed.json()).games === 'object', '/feed.json answers with scores');
-  const ok = await request.post(server.origin + '/api/events', {
-    headers: { 'content-type': 'text/plain' },
-    data: JSON.stringify({ sid: '0123456789abcdef', dsf: 0, vd: 1, fresh: true, events: [{ t: 'impression', g: 'tall-order', slot: 1 }] }),
-  });
-  check(ok.status() === 204, 'the event endpoint accepts a batch', String(ok.status()));
-  const junk = await request.post(server.origin + '/api/events', { headers: { 'content-type': 'text/plain' }, data: 'not json' });
-  check(junk.status() === 400, 'the event endpoint refuses bad data', String(junk.status()));
 
   // A list page in a browser.
   const page = await context.newPage();

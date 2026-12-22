@@ -5,10 +5,11 @@
 // Start rate is the share of previews that become a round. Play time is the
 // median round time as a value from 0 to 1, with a limit at 90 seconds.
 
-/** Round times are counted in buckets of this many seconds. */
-export const RT_BUCKET = 5;
-/** The last bucket holds every round of 90 seconds or more. */
-export const RT_BUCKETS = 19;
+/**
+ * Round time is counted at these seconds: `rt20` is the number of rounds that
+ * lasted 20 seconds or more. The same list is in apps/web/src/feed/analytics.ts.
+ */
+export const ROUND_MARKS = [5, 10, 15, 20, 30, 45, 60, 90];
 export const PLAY_TIME_LIMIT = 90;
 
 /** A game needs this many plays before the quality gate judges it. */
@@ -19,22 +20,25 @@ export const GATE_REPLAY_RATE = 0.25;
 /** With few impressions the score leans on the editor's estimate. This is the number of impressions that count as much as that estimate. */
 const PRIOR_WEIGHT = 40;
 
-export const rtBucket = (seconds) => Math.min(RT_BUCKETS - 1, Math.max(0, Math.floor(seconds / RT_BUCKET)));
-
-/** Median round time in seconds, from the bucket counts. Null if there are no rounds. */
+/**
+ * Median round time in seconds, from `over` (all rounds) and the counts of the
+ * rounds that reached each mark. Null if there are no rounds.
+ */
 export function medianRoundTime(counts) {
-  let total = 0;
-  for (let i = 0; i < RT_BUCKETS; i++) total += counts[`rt${i}`] ?? 0;
-  if (total === 0) return null;
-  let seen = 0;
-  for (let i = 0; i < RT_BUCKETS; i++) {
-    const n = counts[`rt${i}`] ?? 0;
-    if (seen + n >= total / 2) {
-      // Place the median inside the bucket, in proportion.
-      const inside = n > 0 ? (total / 2 - seen) / n : 0.5;
-      return i === RT_BUCKETS - 1 ? PLAY_TIME_LIMIT : (i + inside) * RT_BUCKET;
+  const total = counts.over ?? 0;
+  if (total <= 0) return null;
+  const half = total / 2;
+  // `above` rounds lasted `from` seconds or more. It is always more than half here.
+  let from = 0;
+  let above = total;
+  for (const mark of ROUND_MARKS) {
+    const reached = Math.min(above, counts[`rt${mark}`] ?? 0);
+    if (reached <= half) {
+      // The median is between the two marks. Place it there in proportion.
+      return from + ((above - half) / (above - reached)) * (mark - from);
     }
-    seen += n;
+    from = mark;
+    above = reached;
   }
   return PLAY_TIME_LIMIT;
 }
@@ -72,7 +76,8 @@ export function scoreGame(c, prior = 0.5) {
   const plays = start + replay;
 
   let gate = 'pending';
-  if (plays >= GATE_PLAYS) {
+  // `partial` is set if some counts of this game are too low (see counts.js). The gate then waits.
+  if (plays >= GATE_PLAYS && !c.partial) {
     const pass = (median ?? 0) >= GATE_MEDIAN_SECONDS && (seen.replayRate ?? 0) >= GATE_REPLAY_RATE;
     gate = pass ? 'pass' : 'fail';
   }
@@ -138,7 +143,7 @@ export function buildFeed(games, site, priorOf, now = new Date()) {
   }
   const imp1 = site.imp1 ?? 0;
   report.site = {
-    visits: site.visits ?? 0,
+    sessions: site.sessions ?? 0,
     // Targets from the blueprint, in this order: 60% or more, 6 or more, 4 or more, 30% or less, 15% or more.
     firstCardStartRate: imp1 > 0 ? round(clamp01((site.start1 ?? 0) / imp1)) : null,
     medianGamesPerSession: medianGamesPerSession(site),

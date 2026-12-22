@@ -8,7 +8,7 @@ const site =
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://thumbcade.com');
 
 // Static output: every page is an HTML file made at build time.
-// The only server code is the three functions in /api at the repository root.
+// The only server code is the function in /api at the repository root.
 export default defineConfig({
   site,
   output: 'static',

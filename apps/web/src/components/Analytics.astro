@@ -2,8 +2,20 @@
 // TrimStats, the analytics service of the site. The tag is in production builds only,
 // so `npm run dev` sends nothing. It runs on the pages of the site and never inside a
 // game: a game is a sandboxed frame with its own Content Security Policy.
+//
+// The first script makes `window.trimstats` before the tag loads. The feed sends its
+// events with it (src/feed/analytics.ts), and TrimStats sends the events that waited
+// when it starts. If the tag never loads, the list stops at 300 events.
 ---
 
+<script is:inline>
+  window.trimstats =
+    window.trimstats ||
+    function () {
+      var q = (window.trimstats.q = window.trimstats.q || []);
+      if (q.length < 300) q.push(arguments);
+    };
+</script>
 <script
   is:inline
   defer

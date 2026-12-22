@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
  * Serves the built site the way production does: the static files from
- * apps/web/dist, and the functions from /api.
+ * apps/web/dist, and the function from /api.
  *
  *   npm run build && npm run preview
  *   PORT=5000 npm run preview
  *
- * With no Redis variables in the environment the event endpoint accepts
- * events and counts nothing, the same as an unconnected deployment.
+ * With no TRIMSTATS_API_KEY in the environment, feed.json has no scores, the
+ * same as a deployment with no key.
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -16,7 +16,6 @@ import { ROOT, WEB_DIST, exists } from './lib/games.mjs';
 import { startServer } from './lib/server.mjs';
 
 const ROUTES = {
-  '/api/events': 'events.js',
   '/api/feed': 'feed.js',
   '/feed.json': 'feed.js',
 };
