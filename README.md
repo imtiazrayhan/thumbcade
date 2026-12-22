@@ -144,7 +144,7 @@ The blueprint names Cloudflare services. This build runs on Vercel, with the sam
 
 ## Before the launch
 
-- The game names were not searched for trademarks. Check them before a public launch.
+- The site name and the game names had a first trademark screen on 22 December 2026: the US register (USPTO) and a web search for games with the same name. Five games got new names after it. This screen is not a legal clearance, and it did not cover registers outside the US. Get a clearance for `Thumbcade` in your main countries before a public launch.
 - `apps/web/src/data/site.ts` holds the contact address shown on the About, Privacy and Terms pages. It is `hello@thumbcade.com` now. Change it to an address that you read.
 - The Privacy and Terms pages say what the code does. Have a lawyer read them for the countries you launch in.
 - The blueprint plans a soft launch with paid traffic and a go or no-go decision from the numbers. The daily report in the function log has those numbers.

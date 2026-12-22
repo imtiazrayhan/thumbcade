@@ -1,5 +1,5 @@
 /**
- * Puzzles for Word Tumble, made by a one-off script. Do not edit by hand.
+ * Puzzles for Letter Spill, made by a one-off script. Do not edit by hand.
  * One string for each word length. Puzzles are separated by spaces. A puzzle is
  * the word to find, then every other accepted word with the same letters.
  */

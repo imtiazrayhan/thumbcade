@@ -1,6 +1,6 @@
 {
-  "slug": "math-snap",
-  "title": "Math Snap",
+  "slug": "sum-check",
+  "title": "Sum Check",
   "description": "A sum with an answer flips onto the table. Is it true or false? Decide before the timer runs out. The sums get harder and the timer gets shorter.",
   "howToPlay": "Each card shows a sum with an answer. Tap the check mark if the answer is correct. Tap the cross if it is wrong. You can also swipe right for correct and left for wrong. Each right decision scores 1 point. The timer gets shorter as you score. The round ends when you decide wrongly or the timer runs out.",
   "category": "word",
