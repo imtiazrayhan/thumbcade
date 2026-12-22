@@ -37,18 +37,8 @@
     }
   ],
   "functions": {
-    "api/events.js": {
+    "api/feed.js": {
       "includeFiles": "games/*/game.json"
-    },
-    "api/score.js": {
-      "includeFiles": "games/*/game.json",
-      "triggers": [{ "type": "schedule/v1beta" }]
-    }
-  },
-  "schedules": {
-    "score-games": {
-      "schedule": "15 4 * * *",
-      "function": "api/score"
     }
   }
 }

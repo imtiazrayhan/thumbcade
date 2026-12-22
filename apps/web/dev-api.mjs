@@ -1,11 +1,10 @@
-// Runs the functions from /api inside `astro dev`, so the event endpoint and
-// feed.json work locally with no Vercel CLI. In production Vercel serves them.
+// Runs the function from /api inside `astro dev`, so feed.json works locally
+// with no Vercel CLI. In production Vercel serves it.
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const API_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../api');
 const ROUTES = {
-  '/api/events': 'events.js',
   '/api/feed': 'feed.js',
   '/feed.json': 'feed.js',
 };

@@ -26,32 +26,35 @@ import { SITE } from '../data/site';
       was shown, a round started, a round ended, the Next button was used.
     </p>
     <ul>
-      <li>An event carries the name of the game and a number, such as the length of the round in seconds.</li>
-      <li>Scores go to the server as a range, not as the exact number.</li>
+      <li>
+        An event carries the name of the game and one or two facts about it, such as its place in the feed, or the
+        length of the round as a range of seconds.
+      </li>
+      <li>Scores leave your browser as a range, not as the exact number.</li>
       <li>
         Your browser says when the tab passes 1 minute on the screen, then 2 minutes, and so on. From that the site
         learns the usual length of a visit.
       </li>
       <li>
-        A group of events carries a random value that your browser makes for one tab and discards when the tab closes.
-        The server uses it to estimate the number of visits in a day, and does not keep it.
-      </li>
-      <li>
-        Your browser also sends two numbers: the days since your first visit and the number of days you visited. With
-        them the site can see if people return, with no ID for a person.
+        When you open the site, your browser sends two ranges: the days since your first visit and the number of days
+        you visited. With them the site can see if people return.
       </li>
     </ul>
-    <p>The Thumbcade server adds these events to counters. It keeps no record for one visitor.</p>
+    <p>
+      The events go to TrimStats, the analytics service in the next section. Thumbcade has no server of its own that
+      keeps them.
+    </p>
 
     <h2>Site analytics</h2>
     <p>
-      Thumbcade also uses TrimStats, an analytics service, to learn how people find the site and where the site has
-      problems. Its script runs on the pages of the site. It does not run inside the games.
+      Thumbcade uses TrimStats, an analytics service, to count the events above, to learn how people find the site, and
+      to learn where the site has problems. Its script runs on the pages of the site. It does not run inside the games.
     </p>
     <ul>
       <li>
-        The script makes a random ID and keeps it in the local storage of your browser. The ID goes with each report, so
-        TrimStats can tell that two visits came from the same browser. The ID holds no name and no email address.
+        The script makes a random ID and keeps it in the local storage of your browser. The ID goes with each report
+        and each event, so TrimStats can tell that two visits came from the same browser, and that a group of events
+        came from one visit. The ID holds no name and no email address.
       </li>
       <li>
         It reports the pages you open, the page you came from, and campaign tags in a link. It keeps the first of these

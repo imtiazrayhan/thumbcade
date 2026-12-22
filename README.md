@@ -2,7 +2,7 @@
 
 A free website of mini games in a vertical feed. Tap to play, swipe for the next game. No login, no install.
 
-This repository holds the whole product: the feed, the game pages, the games, the analytics functions and the build tools. The design comes from `Thumbcade blueprint.md`. Where this README and the blueprint differ, the section [Differences from the blueprint](#differences-from-the-blueprint) says why.
+This repository holds the whole product: the feed, the game pages, the games, the function for the feed scores and the build tools. The design comes from `Thumbcade blueprint.md`. Where this README and the blueprint differ, the section [Differences from the blueprint](#differences-from-the-blueprint) says why.
 
 ## Start
 
@@ -34,7 +34,8 @@ brew install ffmpeg                # only for `npm run capture`
 | `npm run check:types` | TypeScript check of the kit, the SDK, the games and the feed. |
 | `npm run check:contract` | Loads each game in a sandboxed frame and checks the game contract. Add slugs to check only those games, and `-- --webkit` for the engine of Safari. |
 | `npm run check:size` | Checks each bundle, poster and preview, and the feed shell, against the budgets. |
-| `npm run test:api` | Tests the functions in `api/` with the store in memory. |
+| `npm run test:api` | Tests the code in `api/` with a stand-in for TrimStats. |
+| `npm run report` | Prints the numbers of each game and of the site, from 14 days of event counts in TrimStats. It needs `TRIMSTATS_API_KEY`. |
 | `npm run test:e2e` | Plays through the built site as a phone and as a desktop. `-- --shots` saves screenshots to `tools/.tmp/e2e/`. `-- --webkit` uses the engine of Safari. |
 | `npm run capture` | Records the preview loop, the poster and the share image of each game. `-- --missing` does only games that lack one. |
 | `npm run new-game -- sky-hop "Sky Hop" arcade` | Makes the folder for a new game, with a small game that runs. |
@@ -47,12 +48,12 @@ brew install ffmpeg                # only for `npm run capture`
 apps/web/        The site (Astro, static output): the feed, game pages, list pages, text pages
   src/feed/      The feed, in plain TypeScript: order rules, cards, gestures, keys, local scores, events
   src/pages/     /, /g/{slug}, /c/{category}, /new, /top, /about, /privacy, /terms, sitemap, robots, manifest
-api/             Three Vercel Functions: events, feed scores, and the daily scoring job
+api/             One Vercel Function: the feed scores, from the event counts in TrimStats
 packages/sdk/    The message contract between a game and the feed
 packages/kit/    The shared game runtime: canvas, loop, input, sound, effects, demo mode
 games/{slug}/    One folder for each game: main.ts, game.json, and the captured media
 tools/           Build, checks, preview capture, tests
-vercel.json      Build settings, headers, the rewrite for /feed.json, and the daily schedule
+vercel.json      Build settings, headers, and the rewrite for /feed.json
 ```
 
 ## How it works
@@ -63,15 +64,24 @@ vercel.json      Build settings, headers, the rewrite for /feed.json, and the da
 
 **The order** of the feed is made in the browser from `/feed.json` and the local history: the three games with the best start rate come first (the one this visitor saw longest ago leads), two games of the same type never come one after the other, one slot in five is for a new game, a game skipped in less than 3 seconds stays away for 7 days, and a liked game returns after 20 others. The rules are in `apps/web/src/feed/order.ts`.
 
-**The score** of a game is `0.4 × start rate + 0.3 × play time + 0.2 × replay rate + 0.1 × like rate`. A daily job reads 14 days of event counts and writes the scores. Until a game has data, its score comes from `prior` in its `game.json`. The formula is in `api/_lib/scoring.js`.
+**The score** of a game is `0.4 × start rate + 0.3 × play time + 0.2 × replay rate + 0.1 × like rate`. `/feed.json` reads 14 days of event counts from TrimStats and gives the scores. Until a game has data, its score comes from `prior` in its `game.json`. The formula is in `api/_lib/scoring.js`.
 
-**The quality gate**: after 500 plays, a game stays in the feed only if its median round is 20 seconds or more and its replay rate is 25% or more. The daily job marks a game that fails, and the feed then leaves it out. Its page stays online, and the daily report names it, so you can repair it or remove it. The gate never makes the feed smaller than 6 games.
+**The quality gate**: after 500 plays, a game stays in the feed only if its median round is 20 seconds or more and its replay rate is 25% or more. `/feed.json` marks a game that fails, and the feed then leaves it out. Its page stays online, and `npm run report` names it, so you can repair it or remove it. The gate never makes the feed smaller than 6 games.
 
 **Local data**: best scores, likes, settings and the recent history stay in the browser's local storage. There are no accounts and no cookies.
 
-**Analytics** are counters. The browser sends batches of events (`impression`, `start`, `gameover`, `replay`, `skip`, `next`, `like`, `share`, `ad`) to `/api/events`, which adds 1 to a counter for the game and the day. Nothing is kept for one visitor: no IP address, no ID. A batch carries a random value that lives as long as the tab, used only to estimate the number of visits in a day, and two numbers (days since the first visit, number of visit days) that show if people return. Scores leave the browser as a range. For the session time, a tab sends a `time` event when it passes 1, 2, 3 minutes and so on, and the daily report gives the median from the counts. Counters are deleted after 45 days.
+**Analytics** are in TrimStats, an analytics service. Its script tag is in `apps/web/src/components/Analytics.astro`, and the shared page head loads it in production builds only, so `npm run dev` sends nothing. It runs on the pages of the site and never inside a game. It reports traffic sources, page speed, code errors and clicks that do nothing, and it carries the events of the feed. There is no Thumbcade server that keeps events, and no database.
 
-**TrimStats** is a second, separate analytics service, for traffic sources, page speed, code errors and clicks that do nothing. Its script tag is in `apps/web/src/components/Analytics.astro`, and the shared page head loads it in production builds only, so `npm run dev` sends nothing. It runs on the pages of the site and never inside a game. Two facts to know: in `first-party` mode the script keeps a random visitor ID in the browser's local storage and sends it with each report, and it counts a page view only when a page loads or `history.pushState` runs. The feed changes the address with `replaceState`, so a swipe to the next game is not a page view in TrimStats. The numbers for each game are in the counters above.
+**Events**: the feed gives each event (`session`, `impression`, `start`, `gameover`, `replay`, `skip`, `next`, `like`, `share`, `ad`, `time`) to TrimStats as a custom event, with `window.trimstats('event', name, properties)`. The code is in `apps/web/src/feed/analytics.ts`. A property is the game, a state or a range: a score leaves the browser as a band, and a time as a range of seconds. A `session` event marks a new tab, with two ranges (days since the first visit, number of visit days) that show if people return. For the session time, a tab sends a `time` event when it passes 1, 2, 3 minutes and so on. In TrimStats, open an event in the Overview to see the counts of each property.
+
+Four facts to know about the events:
+
+- **The visitor ID.** In `first-party` mode the TrimStats script keeps a random visitor ID in the browser's local storage and sends it with each page view and each event. So TrimStats can show the events of one visit together. The privacy page says so.
+- **The quota.** Each event counts toward the monthly events of the TrimStats plan. A swipe past a game is three events (`impression`, `skip`, `next`), and a played round is two more (`start`, `gameover`).
+- **One property at a time.** TrimStats counts the values of one property, and cannot count "rounds of this game in this time range". So a `gameover` event names its game one more time for each mark that the round reached (`lasted_5s` to `lasted_90s`), and the median round time of a game comes from those counts. A fast skip names its game in `fast_game` for the same reason.
+- **25 values.** TrimStats lists the 25 most frequent values of a property. With more than 25 games, a game can be absent from a list. Its count there reads as zero, the quality gate does not judge it, and a game with no listed impressions gets the score of its `prior`. `/feed.json` logs a warning that names those games.
+
+TrimStats counts a page view only when a page loads or `history.pushState` runs. The feed changes the address with `replaceState`, so a swipe to the next game is not a page view there. The `impression` events count the games that were shown.
 
 **Ads** are off. The rules of the blueprint (no ad before the third game, one for each six games at most, 120 seconds apart, only at a round end) are ready in `apps/web/src/feed/ads.ts`. To turn ads on, give `setAdProvider` a function that shows one.
 
@@ -92,29 +102,26 @@ Commit the three media files with the game. The build copies them into the site,
 `vercel.json` holds all settings. The project root is the repository root.
 
 1. **Make the project.** Import the Git repository at vercel.com/new, or run `vercel` in this folder. Change no build settings: the file sets the build command (`npm run build`) and the output folder (`apps/web/dist`).
-2. **Connect the counter store.** Add Upstash Redis from the Vercel Marketplace and connect it to the project:
+2. **Add the TrimStats key.** The feed scores come from the TrimStats Stats API. In TrimStats, open Workspace, then API keys, and make a key with the read scope, for the Thumbcade site only. Add it to the project:
    ```sh
-   vercel install upstash
+   vercel env add TRIMSTATS_API_KEY production
    ```
-   This sets `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (or the `KV_REST_API_*` pair), and the functions read one or the other. Deploy again after you connect it. With no store the site works the same: the event endpoint accepts events and counts nothing, and the feed order uses the `prior` of each game.
+   Deploy again after you add it. With no key the site works the same: the events still go to TrimStats, `/feed.json` has no scores, and the feed order uses the `prior` of each game. This key is a secret. The site key in `Analytics.astro` (`pk_live_…`) is public and is a different thing. The ID of the TrimStats site is in `api/_lib/trimstats.js`, and `TRIMSTATS_SITE_ID` replaces it.
 3. **Set the address.** Canonical links, the sitemap and share images use `SITE_URL`. If it is not set, the build uses the production domain of the Vercel project. When you add your own domain, set `SITE_URL=https://your-domain` for Production and deploy again.
-4. **Check the daily job.** The schedule `score-games` runs `api/score.js` each day at 04:15 UTC. The function has no public address: only the Vercel scheduler can run it. To run it one time by hand:
+4. **Read the report.** Put the same key in `.env.local` as `TRIMSTATS_API_KEY`, then:
    ```sh
-   vercel schedules invoke score-games
+   npm run report
    ```
-   The function log then shows the report: the score, start rate, median round time, replay rate and quality gate of each game, and the site numbers (start rate of the first card, games in a session, session time, fast skips, visitors who returned the next day).
-
-Vercel Schedules needs a current Vercel CLI for local commands: `npm i -g vercel@latest`.
+   It prints the score, start rate, median round time, replay rate and quality gate of each game, and the site numbers (start rate of the first card, games in a session, session time, fast skips, visitors who returned the next day).
 
 ### What runs where
 
 | Part | On Vercel |
 | --- | --- |
 | Pages, feed shell, game bundles, posters, previews | Static files from the CDN. Files with a version in the address are cached for one year. |
-| `POST /api/events` | Function. Validates a batch and adds to counters in Redis. |
-| `GET /feed.json` | Rewrite to the function `api/feed.js`. The CDN keeps the answer for one hour. |
-| Daily scoring job | `api/score.js`, a private function on a Vercel Schedule. |
-| Counters and scores | Upstash Redis from the Marketplace. |
+| Events | No function. The browser sends them to TrimStats. |
+| `GET /feed.json` | Rewrite to the function `api/feed.js`, which reads the event counts from TrimStats and gives the scores. The CDN keeps the answer for one hour. If TrimStats does not answer, the function answers 503 and the browser keeps the scores that it has. |
+| Event counts | TrimStats. |
 
 ## Budgets
 
@@ -137,9 +144,9 @@ The blueprint names Cloudflare services. This build runs on Vercel, with the sam
 | --- | --- | --- |
 | Cloudflare Pages and R2 | Vercel static output | One deployment holds the site and the games. |
 | Games on a second origin | Same deployment, in `sandbox="allow-scripts"` iframes, plus a `Content-Security-Policy: sandbox` response header | A sandboxed frame gets its own opaque origin, so the isolation is the same and there is one domain to run. To move the games to a second domain later, change `src` in `tools/build-games.mjs`. |
-| Worker for events, Analytics Engine | Vercel Function, counters in Upstash Redis | Counters by game and day are all the score formula needs. |
-| Scheduled Worker | Vercel Schedules, private function | No public address and no secret to manage. |
-| No visitor identifier | The Thumbcade server has none. TrimStats, added later, keeps a random visitor ID in local storage | The site owner chose TrimStats for traffic and error reports. The privacy page names it. |
+| Worker for events, Analytics Engine | TrimStats custom events, sent by the browser | One analytics service holds all the counts, so there is no event endpoint and no database to run. |
+| Scheduled Worker that writes `feed.json` | `/feed.json` is a function that reads the counts when the CDN asks, one time each hour | With no database, a job has no place to write the scores. |
+| No visitor identifier | TrimStats keeps a random visitor ID in local storage, and the ID goes with each event | The site owner chose TrimStats for all analytics. The privacy page names it. |
 | Game bundle of several files | One `index.html` for each game | A sandboxed frame cannot load a module from a second file without CORS. One file also means one request. |
 
 ## Before the launch
@@ -147,4 +154,4 @@ The blueprint names Cloudflare services. This build runs on Vercel, with the sam
 - The site name and the game names had a first trademark screen on 22 December 2026: the US register (USPTO) and a web search for games with the same name. Five games got new names after it. This screen is not a legal clearance, and it did not cover registers outside the US. Get a clearance for `Thumbcade` in your main countries before a public launch.
 - `apps/web/src/data/site.ts` holds the contact address shown on the About, Privacy and Terms pages. It is `hello@thumbcade.com` now. Change it to an address that you read.
 - The Privacy and Terms pages say what the code does. Have a lawyer read them for the countries you launch in.
-- The blueprint plans a soft launch with paid traffic and a go or no-go decision from the numbers. The daily report in the function log has those numbers.
+- The blueprint plans a soft launch with paid traffic and a go or no-go decision from the numbers. `npm run report` prints those numbers.

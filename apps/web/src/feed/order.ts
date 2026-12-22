@@ -1,10 +1,10 @@
-// The feed order. The server gives each game a score one time each day; the
-// browser makes the order for this visitor from that score and local history.
-// There is no server call for a swipe.
+// The feed order. /feed.json gives each game a score from 14 days of event
+// counts; the browser makes the order for this visitor from that score and local
+// history. There is no server call for a swipe.
 import type { FeedGame } from '../data/catalog';
 import { skippedLately, state } from './store';
 
-/** Scores from /feed.json, which the daily job writes. */
+/** Scores from /feed.json. */
 export interface Scores {
   generatedAt: string | null;
   /** `out` is true for a game that failed the quality gate: it has a page, and the feed does not show it. */
