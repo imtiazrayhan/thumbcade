@@ -1,0 +1,16 @@
+{
+  "slug": "pump-luck",
+  "title": "Pump Luck",
+  "description": "Hold to pump up a balloon and let go before it bursts. A bigger balloon scores more. Watch the rubber: it creaks, goes pale and shakes when the end is near.",
+  "howToPlay": "Hold your thumb down to pump air into the balloon. Lift your thumb to tie it off and send it up. The balloon must be bigger than the dashed ring, or it is too small and you lose a heart. Each balloon bursts at a size you cannot see, and a burst costs a heart too. A balloon gives 1 point, 2 points if it is large, and 3 points if you stop just before the burst. The pump gets faster and the signs come later. The round ends when your 3 hearts are gone.",
+  "category": "toys",
+  "tags": ["balloon", "risk", "timing", "hold"],
+  "input": "hold",
+  "version": "1.0.0",
+  "added": "2026-12-22",
+  "theme": "#1d1a4a",
+  "accent": "#ffcf5c",
+  "prior": 0.58,
+  "poster": "poster.webp",
+  "preview": "preview.mp4"
+}

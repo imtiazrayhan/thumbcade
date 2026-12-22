@@ -1,0 +1,16 @@
+{
+  "slug": "lantern-swing",
+  "title": "Lantern Swing",
+  "description": "A moth swings from lantern to lantern on a line of silk. Hold to hook the next lantern, let go to fly. Miss the next one and you fall into the pond.",
+  "howToPlay": "Hold the screen to throw a line of silk to the lantern with the white ring, and swing under it. Let go to fly on. Hold again before you fall too far. Each lantern you pass gives 1 point. A star gives 2 points. Let go on the way up, near the top of the swing, for more speed and 1 more point. Do not hold too long: the flame burns the silk. The round ends when the moth falls into the pond.",
+  "category": "physics",
+  "tags": ["swing", "rope", "timing", "endless"],
+  "input": "hold",
+  "version": "1.0.0",
+  "added": "2026-12-22",
+  "theme": "#1b1446",
+  "accent": "#ff9d3c",
+  "prior": 0.6,
+  "poster": "poster.webp",
+  "preview": "preview.mp4"
+}

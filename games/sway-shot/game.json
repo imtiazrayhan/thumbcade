@@ -1,0 +1,16 @@
+{
+  "slug": "sway-shot",
+  "title": "Sway Shot",
+  "description": "Your aim will not stay still. Watch the crosshair drift over the target and tap to shoot when it crosses the middle. The targets get smaller and the wind gets worse.",
+  "howToPlay": "A crosshair drifts over and around a round target. Tap anywhere to shoot an arrow at the point where the crosshair is. The gold middle gives 3 points, the red ring gives 2 points and the pale ring gives 1 point. Three gold hits in a row give 1 more point. You lose a heart if the arrow does not hit the target, or if the ring of time around the target runs out. The round ends when you have no hearts.",
+  "category": "physics",
+  "tags": ["archery", "aim", "timing", "target"],
+  "input": "tap",
+  "version": "1.0.0",
+  "added": "2026-12-22",
+  "theme": "#161a3a",
+  "accent": "#ffd23f",
+  "prior": 0.56,
+  "poster": "poster.webp",
+  "preview": "preview.mp4"
+}

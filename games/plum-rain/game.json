@@ -1,0 +1,16 @@
+{
+  "slug": "plum-rain",
+  "title": "Plum Rain",
+  "description": "Ripe plums fall from the tree. Slide the basket under each one before it hits the grass, and keep it away from the spiky burrs. The plums fall faster all the time, and then the wind starts.",
+  "howToPlay": "Drag left and right to move the basket. Each plum you catch gives 1 point. A golden plum gives 3 points. Ten catches in a row give 5 more points. A plum that hits the grass costs one heart. A spiky burr in the basket costs one heart too, so let the burrs fall. White streaks show a gust of wind that pushes the fruit to one side. The round ends when all three hearts are gone.",
+  "category": "arcade",
+  "tags": ["catch", "falling", "fruit", "endless"],
+  "input": "drag",
+  "version": "1.0.0",
+  "added": "2026-12-22",
+  "theme": "#0f3b4c",
+  "accent": "#c08bff",
+  "prior": 0.56,
+  "poster": "poster.webp",
+  "preview": "preview.mp4"
+}

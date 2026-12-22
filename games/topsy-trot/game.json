@@ -1,0 +1,16 @@
+{
+  "slug": "topsy-trot",
+  "title": "Topsy Trot",
+  "description": "A piglet trots through a tunnel under the ground. Tap to flip it to the ceiling, and tap again to bring it back. Stay off the thorns and take the stars.",
+  "howToPlay": "The piglet trots by itself. Tap the screen to flip it to the ceiling. Tap again to flip it back to the floor. Do not touch the thorns or the round burrs. Each group of thorns you pass gives 1 point. A flip at the last moment gives 1 more point. A star gives 2 points. The tunnel gets faster all the time. The round ends when the piglet touches a thorn.",
+  "category": "arcade",
+  "tags": ["runner", "flip", "one-button", "endless"],
+  "input": "tap",
+  "version": "1.0.0",
+  "added": "2026-12-22",
+  "theme": "#5c2f1e",
+  "accent": "#ff8fb3",
+  "prior": 0.6,
+  "poster": "poster.webp",
+  "preview": "preview.mp4"
+}

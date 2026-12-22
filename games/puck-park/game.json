@@ -1,0 +1,16 @@
+{
+  "slug": "puck-park",
+  "title": "Puck Park",
+  "description": "Pull back and let go to slide the puck up the board. Friction stops it. Park it in the ring, and in the gold middle for the best score. Too hard, and it goes off the end.",
+  "howToPlay": "Touch the screen, pull down and let go to slide the puck up the board. A longer pull sends it farther. The puck must stop in the ring: the white part gives 1 point, the green part gives 2 points and the gold middle gives 3 points. The side cushions bounce the puck. You lose a heart if the puck stops outside the ring or slides off the far end. A white ghost shows where the puck will stop for your first shots. Later the ring gets smaller and starts to move, and pegs stand in the way. The round ends when you have no hearts.",
+  "category": "physics",
+  "tags": ["aim", "slide", "puck", "precision"],
+  "input": "aim",
+  "version": "1.0.0",
+  "added": "2026-12-22",
+  "theme": "#141d30",
+  "accent": "#ea4f6c",
+  "prior": 0.58,
+  "poster": "poster.webp",
+  "preview": "preview.mp4"
+}

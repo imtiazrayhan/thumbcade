@@ -1,0 +1,16 @@
+{
+  "slug": "shifty-cups",
+  "title": "Shifty Cups",
+  "description": "A marble goes under a tea cup. The cups change places, faster each time. Keep your eyes on the right cup and tap it when they stop.",
+  "howToPlay": "A cup comes down on the marble. Then the cups change places. When they stop, tap the cup that hides the marble. A right answer gives 1 point. An answer in the first second gives 2 points. A wrong answer costs 1 heart, and so does no answer in 4 seconds. Each stage has more swaps and faster swaps, and later there are 4 and then 5 cups. The round ends when the 3 hearts are gone.",
+  "category": "puzzle",
+  "tags": ["memory", "tracking", "cups", "focus"],
+  "input": "tap",
+  "version": "1.0.0",
+  "added": "2026-12-22",
+  "theme": "#2a1b4f",
+  "accent": "#25c2ae",
+  "prior": 0.58,
+  "poster": "poster.webp",
+  "preview": "preview.mp4"
+}

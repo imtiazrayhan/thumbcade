@@ -1,0 +1,16 @@
+{
+  "slug": "path-twist",
+  "title": "Path Twist",
+  "description": "Tap the tiles to turn the pieces of path. Join the spark on the left to the lamp on the right. Light as many lamps as you can before the clock runs out.",
+  "howToPlay": "Each tile holds a piece of path. Tap a tile to turn it a quarter turn. Tiles that are joined to the spark on the left glow. Make a path that goes from the spark to the lamp on the right. Each lamp gives 1 point. A lamp that you light before the ring around it is gone gives 2 points. Each lamp also puts a few seconds back on the clock. The grids get larger and the paths get longer. The round ends when the clock is empty.",
+  "category": "puzzle",
+  "tags": ["logic", "connect", "rotate", "timed"],
+  "input": "tap",
+  "version": "1.0.0",
+  "added": "2026-12-22",
+  "theme": "#0d1930",
+  "accent": "#ffd45e",
+  "prior": 0.56,
+  "poster": "poster.webp",
+  "preview": "preview.mp4"
+}

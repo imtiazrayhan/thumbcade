@@ -1,0 +1,16 @@
+{
+  "slug": "nerve-wire",
+  "title": "Nerve Wire",
+  "description": "Move a ring along a bent wire and do not let them touch. The wire gets faster, the bends get sharper and the ring gets smaller. A steady hand scores double.",
+  "howToPlay": "A bent wire runs down the screen through a ring. Drag left and right, anywhere on the screen, to move the ring. Keep the wire inside the ring. If the wire touches the ring, you lose a heart. Each bead that passes through the ring gives 1 point. A bead gives 2 points if the wire is near the middle of the ring. The wire gets faster and the ring gets smaller in steps. The round ends when your 3 hearts are gone.",
+  "category": "toys",
+  "tags": ["steady", "wire", "drag", "focus"],
+  "input": "drag",
+  "version": "1.0.0",
+  "added": "2026-12-22",
+  "theme": "#0c1a2c",
+  "accent": "#ffc45c",
+  "prior": 0.56,
+  "poster": "poster.webp",
+  "preview": "preview.mp4"
+}

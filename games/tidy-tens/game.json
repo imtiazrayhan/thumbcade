@@ -1,0 +1,16 @@
+{
+  "slug": "tidy-tens",
+  "title": "Tidy Tens",
+  "description": "A cupboard is full of number blocks. Tap two blocks that add up to 10 and they pop. New blocks drop in. Make pairs quickly, one after the other, to score double before the clock runs out.",
+  "howToPlay": "Tap a block, then tap a second block that makes 10 with it: 1 and 9, 2 and 8, 3 and 7, 4 and 6, or 5 and 5. The two blocks can be anywhere in the cupboard. A pair scores 1 point and puts a little time back on the clock. Make each pair inside 2 seconds of the last one to build a streak. From the third pair of a streak, each pair scores 2 points. Two blocks that do not make 10 cost 2 seconds and end the streak. Tap your block again to let it go. The round ends when the clock is empty.",
+  "category": "word",
+  "tags": ["numbers", "sums", "pairs", "speed"],
+  "input": "tap",
+  "version": "1.0.0",
+  "added": "2026-12-22",
+  "theme": "#2a1a58",
+  "accent": "#ffd166",
+  "prior": 0.58,
+  "poster": "poster.webp",
+  "preview": "preview.mp4"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "gap-letter",
+  "title": "Gap Letter",
+  "description": "A word on the board has one letter missing. Tap the block with the letter that fills the gap. Only one block makes a real word. The words get longer and the clock gets shorter.",
+  "howToPlay": "The board shows a word with one gap. Four blocks under it each have a letter. Tap the block that completes the word. A right answer scores 1 point. An answer in the first third of the time is quick and scores 2 points. A wrong block, or no answer before the bar is empty, costs 1 heart and shows the right letter. The words grow from 4 letters to 6 and the time for each word gets shorter. The round ends when the 3 hearts are gone.",
+  "category": "word",
+  "tags": ["spelling", "letters", "words", "speed"],
+  "input": "tap",
+  "version": "1.0.0",
+  "added": "2026-12-22",
+  "theme": "#12493a",
+  "accent": "#ffd873",
+  "prior": 0.55,
+  "poster": "poster.webp",
+  "preview": "preview.mp4"
+}

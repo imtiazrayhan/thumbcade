@@ -1,0 +1,17 @@
+{
+  "slug": "slide-home",
+  "title": "Slide Home",
+  "description": "A duckling is on a frozen pond. Swipe, and it slides until a rock or the bank stops it. Find the way that brings it to a stop on the nest.",
+  "howToPlay": "Swipe up, down, left or right. The duckling slides on the ice until a rock, the reeds or the bank stops it. Make it stop on the nest. A slide that goes over the nest does not count. Each nest gives 1 point. A nest that you reach in the fewest moves gives 2 points: the pips at the top show how many moves that is. Each nest also puts a few seconds back on the clock. The ponds get harder. The round ends when the clock is empty.",
+  "category": "puzzle",
+  "tags": ["sliding", "ice", "maze", "timed"],
+  "input": "swipe",
+  "version": "1.0.0",
+  "added": "2026-12-22",
+  "theme": "#12304a",
+  "accent": "#ffd23f",
+  "arrows": true,
+  "prior": 0.57,
+  "poster": "poster.webp",
+  "preview": "preview.mp4"
+}

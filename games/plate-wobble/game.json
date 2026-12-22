@@ -1,0 +1,16 @@
+{
+  "slug": "plate-wobble",
+  "title": "Plate Wobble",
+  "description": "Plates spin on thin poles. Each one slows down and starts to wobble. Tap a plate to spin it up again before it falls. The longer you dare to wait, the more it scores, and more plates keep coming.",
+  "howToPlay": "Each plate loses spin, wobbles more and more, and then falls. Tap a plate or its pole to spin it up again. A tap on a steady plate scores nothing. A tap on a plate that wobbles gives 1 point. A tap on a plate with the yellow warning mark is a save and gives 2 points. New poles join as you play, and the plates slow down faster. Each plate that breaks costs one heart. The round ends when all three hearts are gone.",
+  "category": "toys",
+  "tags": ["juggle", "timing", "plates", "nerve"],
+  "input": "tap",
+  "version": "1.0.0",
+  "added": "2026-12-22",
+  "theme": "#1b0c28",
+  "accent": "#ffe14a",
+  "prior": 0.57,
+  "poster": "poster.webp",
+  "preview": "preview.mp4"
+}

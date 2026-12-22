@@ -1,0 +1,16 @@
+{
+  "slug": "snap-first",
+  "title": "Snap First",
+  "description": "A fly lands on the pond. Your frog and a rival toad both want it. Tap before the toad does, and see your reaction time. Leave the wasps alone.",
+  "howToPlay": "Wait for a fly to land on the leaf in the middle, then tap as fast as you can. If you are faster than the toad, you get 1 point and your reaction time shows in milliseconds. A very fast tap gives 2 points. The toad gets faster with each fly. You lose a heart if the toad gets the fly, if you tap before anything lands, or if you tap when a wasp lands. The wasp is long and striped. The round ends when you have no hearts.",
+  "category": "reflex",
+  "tags": ["reaction", "duel", "speed", "frog"],
+  "input": "tap",
+  "version": "1.0.0",
+  "added": "2026-12-22",
+  "theme": "#0d3340",
+  "accent": "#5fd077",
+  "prior": 0.6,
+  "poster": "poster.webp",
+  "preview": "preview.mp4"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "crow-creep",
+  "title": "Crow Creep",
+  "description": "Creep up the corn field while the scarecrow looks away. Stand still when it turns round. Take the corn before the daylight is gone.",
+  "howToPlay": "Hold the screen to make the crow walk up the field. Lift your thumb to stand still. The scarecrow shakes and shows a mark, then it turns round. If the crow moves while the scarecrow looks, you lose a heart and the crow goes back. Each corn cob gives 1 point and some daylight. The sack at the top gives 3 points, and then a new field starts. A stop at the last moment gives 1 more point. The round ends when you have no hearts or no daylight.",
+  "category": "reflex",
+  "tags": ["timing", "stealth", "hold", "nerve"],
+  "input": "hold",
+  "version": "1.0.0",
+  "added": "2026-12-22",
+  "theme": "#8f5c26",
+  "accent": "#ffd23f",
+  "prior": 0.58,
+  "poster": "poster.webp",
+  "preview": "preview.mp4"
+}

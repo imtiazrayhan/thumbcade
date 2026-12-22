@@ -1,0 +1,16 @@
+{
+  "slug": "count-hop",
+  "title": "Count Hop",
+  "description": "Numbered stones lie in a pond. Tap them from the lowest number to the highest, and the cricket hops across. Clear the pond for more time. The numbers get harder with each pond.",
+  "howToPlay": "Tap the stones in order, from the lowest number to the highest. The cricket hops to each stone you tap, and the stone sinks. Each right stone scores 1 point. A wrong stone costs 2 seconds. Clear all the stones for 2 more points, or 3 if you made no mistake, and some seconds go back on the clock. Later the numbers have gaps. When the sign shows bars that shrink and the stones have six sides, count down: tap the highest number first. The round ends when the clock is empty.",
+  "category": "word",
+  "tags": ["numbers", "counting", "order", "speed"],
+  "input": "tap",
+  "version": "1.0.0",
+  "added": "2026-12-22",
+  "theme": "#0f5a70",
+  "accent": "#8fdd52",
+  "prior": 0.56,
+  "poster": "poster.webp",
+  "preview": "preview.mp4"
+}
