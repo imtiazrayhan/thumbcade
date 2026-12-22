@@ -1,0 +1,15 @@
+---
+// TrimStats, the analytics service of the site. The tag is in production builds only,
+// so `npm run dev` sends nothing. It runs on the pages of the site and never inside a
+// game: a game is a sandboxed frame with its own Content Security Policy.
+---
+
+<script
+  is:inline
+  defer
+  src="https://collect.trimstats.com/t.js"
+  data-site="pk_live_3aa861217a4c5f8be5598ac4"
+  data-mode="first-party"
+  data-friction="true"
+  data-vitals="true"
+  data-errors="true"></script>

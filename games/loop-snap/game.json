@@ -1,0 +1,21 @@
+{
+  "slug": "loop-snap",
+  "title": "Loop Snap",
+  "description": "A dot runs around a ring. Tap when it crosses the bright gate, then do it again in the other direction, faster.",
+  "howToPlay": "Watch the dot travel around the ring. Tap when it is inside the bright gate. Each hit moves the gate, turns the dot around and adds speed. A hit in the middle of the gate scores 2 points. The round ends if you tap outside the gate or let the dot go past it.",
+  "category": "reflex",
+  "tags": [
+    "timing",
+    "one tap",
+    "reaction",
+    "rhythm"
+  ],
+  "input": "tap",
+  "version": "1.0.0",
+  "poster": "poster.webp",
+  "preview": "preview.mp4",
+  "added": "2026-12-22",
+  "theme": "#0c2630",
+  "accent": "#ffd23f",
+  "prior": 0.66
+}

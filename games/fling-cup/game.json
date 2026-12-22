@@ -1,0 +1,21 @@
+{
+  "slug": "fling-cup",
+  "title": "Fling Cup",
+  "description": "Pull back, aim and fling the ball into the cup. A clean drop with no touch scores double. The cup moves and gets smaller.",
+  "howToPlay": "Put your thumb on the screen, pull back and let go to fling the ball. The dots show where the ball starts to go. The ball must come down into the cup from above. That gives 1 point. If the ball touches no rim and no wall, it gives 2 points. The cup moves after each point. Later it slides and gets smaller. You have 3 lives. A ball that falls off the screen costs one life. The round ends when no life is left.",
+  "category": "physics",
+  "tags": [
+    "slingshot",
+    "aim",
+    "ball",
+    "gravity"
+  ],
+  "input": "aim",
+  "version": "1.0.0",
+  "poster": "poster.webp",
+  "preview": "preview.mp4",
+  "added": "2026-12-22",
+  "theme": "#0f2e24",
+  "accent": "#ffb03a",
+  "prior": 0.64
+}

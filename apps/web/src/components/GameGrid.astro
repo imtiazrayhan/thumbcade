@@ -1,0 +1,34 @@
+---
+// A grid of game tiles. Each tile links to the game page.
+import { categoryById, type GameEntry } from '../data/catalog';
+
+interface Props {
+  games: GameEntry[];
+  /** Show a rank number on each tile. */
+  ranked?: boolean;
+  /** Show the date the game was added, and not its type. */
+  dated?: boolean;
+}
+
+const { games, ranked = false, dated = false } = Astro.props;
+const dateFormat = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+
+<ul class="grid">
+  {
+    games.map((g, i) => (
+      <li>
+        <a class="tile" href={`/g/${g.slug}`} style={`--theme:${g.theme}`}>
+          <span class="tile-media">
+            {g.poster && <img src={g.poster} alt="" width="360" height="640" loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />}
+            {ranked && <span class="tile-rank">{i + 1}</span>}
+          </span>
+          <span>
+            <b>{g.title}</b>
+            <span class="meta">{dated ? `Added ${dateFormat.format(new Date(g.added))}` : categoryById(g.category)?.name}</span>
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

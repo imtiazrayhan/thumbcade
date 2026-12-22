@@ -1,0 +1,46 @@
+---
+import GameGrid from '../../components/GameGrid.astro';
+import Page from '../../layouts/Page.astro';
+import { gamesIn, liveCategories, type Category } from '../../data/catalog';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return liveCategories.map((category) => ({ params: { category: category.id }, props: { category } }));
+}
+
+interface Props {
+  category: Category;
+}
+
+const { category } = Astro.props;
+const list = gamesIn(category.id);
+const others = liveCategories.filter((c) => c.id !== category.id);
+const url = (path: string) => new URL(path, Astro.site).href;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `${category.name} games`,
+    description: category.blurb,
+    url: url(`/c/${category.id}`),
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: list.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.title, url: url(`/g/${g.slug}`) })),
+    },
+  },
+];
+---
+
+<Page
+  title={`${category.name} games: play free online | ${SITE.name}`}
+  description={`${category.blurb} ${list.length} free ${category.name.toLowerCase()} games to play in your browser, with no install.`}
+  schema={schema}
+>
+  <h1>{category.name} games</h1>
+  <p class="lede">{category.blurb}</p>
+  <GameGrid games={list} />
+  <h2>More types of game</h2>
+  <div class="cats">
+    {others.map((c) => <a href={`/c/${c.id}`}>{c.name}</a>)}
+  </div>
+</Page>

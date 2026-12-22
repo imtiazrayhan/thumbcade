@@ -1,0 +1,17 @@
+{
+  "slug": "side-step",
+  "title": "Side Step",
+  "description": "Run up a road with three lanes and step around the spike blocks. Take the stars on the way. The road gets faster all the time.",
+  "howToPlay": "Your runner moves up a road with three lanes. Tap the left side of the screen to step one lane to the left. Tap the right side to step one lane to the right. You can also swipe. Do not touch the spike blocks. Each row of blocks you pass gives 1 point. Each star gives 3 points. A step at the last moment gives 1 more point. The round ends when you hit a block.",
+  "category": "arcade",
+  "tags": ["runner", "dodge", "lanes", "endless"],
+  "input": "tap",
+  "version": "1.0.0",
+  "poster": "poster.webp",
+  "preview": "preview.mp4",
+  "added": "2026-12-22",
+  "theme": "#0d1b3d",
+  "accent": "#3df2b0",
+  "arrows": true,
+  "prior": 0.62
+}

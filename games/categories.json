@@ -1,0 +1,38 @@
+[
+  {
+    "id": "reflex",
+    "name": "Reflex & Timing",
+    "short": "Reflex",
+    "blurb": "One tap at the right moment. Fast rounds that test your timing."
+  },
+  {
+    "id": "puzzle",
+    "name": "Puzzle",
+    "short": "Puzzle",
+    "blurb": "Small problems for your eyes and your memory, solved in under a minute."
+  },
+  {
+    "id": "arcade",
+    "name": "Arcade",
+    "short": "Arcade",
+    "blurb": "Dodge, steer and survive. The speed goes up until you slip."
+  },
+  {
+    "id": "physics",
+    "name": "Physics & Aim",
+    "short": "Physics",
+    "blurb": "Pull back, aim and let go. Gravity does the rest."
+  },
+  {
+    "id": "word",
+    "name": "Word & Number",
+    "short": "Word",
+    "blurb": "Quick letters and quick sums against the clock."
+  },
+  {
+    "id": "toys",
+    "name": "Unusual Toys",
+    "short": "Toys",
+    "blurb": "Strange little things that feel good to poke."
+  }
+]

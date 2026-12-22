@@ -1,0 +1,19 @@
+---
+import GameGrid from '../components/GameGrid.astro';
+import Page from '../layouts/Page.astro';
+import { games, liveCategories } from '../data/catalog';
+import { SITE } from '../data/site';
+---
+
+<Page
+  title={`Top mini games to play free | ${SITE.name}`}
+  description={`The ${games.length} best mini games on Thumbcade, in order. Free in your browser, no install and no sign-up.`}
+>
+  <h1>Top games</h1>
+  <p class="lede">All games on Thumbcade, best first. Tap one to play it now.</p>
+  <GameGrid games={games} ranked />
+  <h2>Browse by type</h2>
+  <div class="cats">
+    {liveCategories.map((c) => <a href={`/c/${c.id}`}>{c.name}</a>)}
+  </div>
+</Page>

@@ -1,0 +1,16 @@
+{
+  "slug": "echo-chimes",
+  "title": "Echo Chimes",
+  "description": "Five wind chimes play a short tune. Listen, then tap the chimes in the same order. Each round the tune grows by one note and plays a little faster.",
+  "howToPlay": "The chimes light up and ring one at a time. Wait until they stop. Then tap the same chimes in the same order. If you get the whole tune right, you score 1 point and the tune gets one note longer. The dots at the top show how many notes are in the tune. The round ends when you tap a wrong chime.",
+  "category": "puzzle",
+  "tags": ["memory", "sequence", "music", "sound"],
+  "input": "tap",
+  "version": "1.0.0",
+  "poster": "poster.webp",
+  "preview": "preview.mp4",
+  "added": "2026-12-22",
+  "theme": "#2a1a12",
+  "accent": "#ffc145",
+  "prior": 0.5
+}

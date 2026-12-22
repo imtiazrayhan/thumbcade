@@ -1,0 +1,92 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE } from '../data/site';
+---
+
+<Page title={`Privacy | ${SITE.name}`} description="Thumbcade has no accounts and no cookies. Your scores stay in your browser. This page says what the site counts and why.">
+  <div class="prose">
+    <h1>Privacy</h1>
+    <p class="updated">Last changed: {SITE.legalUpdated}</p>
+    <p class="lede">Thumbcade has no accounts and no cookies. Your scores stay on your device.</p>
+
+    <h2>What stays on your device</h2>
+    <p>Your browser keeps this data in its local storage. Thumbcade does not send it to a server.</p>
+    <ul>
+      <li>Your best score in each game.</li>
+      <li>The games you liked.</li>
+      <li>The games you saw lately, so the feed does not repeat them.</li>
+      <li>Your settings: sound, and the side of the Next button.</li>
+      <li>The date of your first visit and the number of days you visited.</li>
+    </ul>
+    <p>To delete all of it, clear the site data for thumbcade.com in your browser settings.</p>
+
+    <h2>What the site counts</h2>
+    <p>
+      Thumbcade counts events to learn which games people play and which games they skip. Examples of events are: a game
+      was shown, a round started, a round ended, the Next button was used.
+    </p>
+    <ul>
+      <li>An event carries the name of the game and a number, such as the length of the round in seconds.</li>
+      <li>Scores go to the server as a range, not as the exact number.</li>
+      <li>
+        Your browser says when the tab passes 1 minute on the screen, then 2 minutes, and so on. From that the site
+        learns the usual length of a visit.
+      </li>
+      <li>
+        A group of events carries a random value that your browser makes for one tab and discards when the tab closes.
+        The server uses it to estimate the number of visits in a day, and does not keep it.
+      </li>
+      <li>
+        Your browser also sends two numbers: the days since your first visit and the number of days you visited. With
+        them the site can see if people return, with no ID for a person.
+      </li>
+    </ul>
+    <p>The Thumbcade server adds these events to counters. It keeps no record for one visitor.</p>
+
+    <h2>Site analytics</h2>
+    <p>
+      Thumbcade also uses TrimStats, an analytics service, to learn how people find the site and where the site has
+      problems. Its script runs on the pages of the site. It does not run inside the games.
+    </p>
+    <ul>
+      <li>
+        The script makes a random ID and keeps it in the local storage of your browser. The ID goes with each report, so
+        TrimStats can tell that two visits came from the same browser. The ID holds no name and no email address.
+      </li>
+      <li>
+        It reports the pages you open, the page you came from, and campaign tags in a link. It keeps the first of these
+        in the local storage of your browser.
+      </li>
+      <li>
+        It reports how fast a page loads, errors in the code of the site, and signs that a control did not work, such
+        as many fast clicks in one place.
+      </li>
+      <li>As with all websites, TrimStats receives your IP address and browser type with each report.</li>
+    </ul>
+    <p>
+      To remove the ID, clear the site data for thumbcade.com in your browser settings. Your browser makes a new ID at
+      your next visit. To stop the reports, use a content blocker.
+    </p>
+
+    <h2>Hosting</h2>
+    <p>
+      Vercel hosts the site. As with all websites, the host receives your IP address and browser type to deliver the
+      pages and to protect the service. Thumbcade does not use this data to identify you.
+    </p>
+
+    <h2>Ads</h2>
+    <p>Thumbcade has no ads now. If ads start, this page will change before they do, and it will name the ad partners.</p>
+
+    <h2>Children</h2>
+    <p>Thumbcade is not made for children less than 13 years old and does not knowingly collect data from them.</p>
+
+    <h2>Games</h2>
+    <p>
+      Each game runs in a closed frame. A game cannot read cookies, storage or the page around it, and it cannot make
+      network requests.
+    </p>
+
+    <h2>Contact</h2>
+    <p>Questions about privacy: <a href={`mailto:${SITE.contact}`}>{SITE.contact}</a>.</p>
+  </div>
+</Page>

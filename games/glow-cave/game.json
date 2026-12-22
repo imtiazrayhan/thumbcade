@@ -1,0 +1,16 @@
+{
+  "slug": "glow-cave",
+  "title": "Glow Cave",
+  "description": "Guide a firefly through a cave that gets tighter and faster. Hold to rise, let go to sink.",
+  "howToPlay": "Hold your thumb on the screen to make the firefly rise. Let go and it sinks. Stay between the cave walls as the tunnel bends and narrows. Fly through the stars for 5 extra points. The round ends when you touch a wall.",
+  "category": "arcade",
+  "tags": ["flying", "hold", "endless", "cave"],
+  "input": "hold",
+  "version": "1.0.0",
+  "poster": "poster.webp",
+  "preview": "preview.mp4",
+  "added": "2026-12-22",
+  "theme": "#1a0f2e",
+  "accent": "#ffe066",
+  "prior": 0.68
+}

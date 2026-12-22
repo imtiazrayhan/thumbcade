@@ -1,0 +1,16 @@
+{
+  "slug": "tall-order",
+  "title": "Tall Order",
+  "description": "Drop sliding slabs to build the tallest tower you can. Each sloppy drop makes the next slab smaller.",
+  "howToPlay": "A slab slides across the top of the tower. Tap to drop it. The part that hangs over the edge falls off, so the tower gets thinner with each miss. Land a slab exactly and it keeps its full width. Three exact drops in a row make the tower wider again. The round ends when a slab misses the tower.",
+  "category": "reflex",
+  "tags": ["timing", "stacking", "one tap", "tower"],
+  "input": "tap",
+  "version": "1.0.0",
+  "poster": "poster.webp",
+  "preview": "preview.mp4",
+  "added": "2026-12-22",
+  "theme": "#171130",
+  "accent": "#ffb84d",
+  "prior": 0.72
+}

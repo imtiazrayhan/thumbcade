@@ -1,0 +1,47 @@
+---
+// Layout for pages that scroll: lists of games and the text pages.
+import Base from './Base.astro';
+import '../styles/page.css';
+import { liveCategories } from '../data/catalog';
+import { logoMark } from '../feed/templates';
+
+interface Props {
+  title: string;
+  description: string;
+  schema?: object[];
+  noindex?: boolean;
+}
+
+const { title, description, schema, noindex } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  { href: '/top', label: 'Top' },
+  { href: '/new', label: 'New' },
+  ...liveCategories.map((c) => ({ href: `/c/${c.id}`, label: c.short })),
+];
+---
+
+<Base title={title} description={description} schema={schema} noindex={noindex}>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="logo" href="/"><Fragment set:html={logoMark(30)} /><span>thumbcade</span></a>
+      <nav aria-label="Browse games">
+        {links.map((l) => <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>)}
+      </nav>
+      <a class="play" href="/">Play</a>
+    </div>
+  </header>
+  <main class="wrap page">
+    <slot />
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <p>Thumbcade. Free mini games, one swipe apart.</p>
+      <nav aria-label="About the site">
+        <a href="/about">About</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </div>
+  </footer>
+</Base>

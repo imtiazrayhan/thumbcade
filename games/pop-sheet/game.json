@@ -1,0 +1,16 @@
+{
+  "slug": "pop-sheet",
+  "title": "Pop Sheet",
+  "description": "A sheet of fat bubbles and 30 seconds on the clock. Tap them or drag your thumb across the sheet to pop them all. Gold bubbles are worth 3.",
+  "howToPlay": "Tap a bubble to pop it. You can also hold your thumb down and drag it across the sheet to pop every bubble you touch. A bubble scores 1 point. A gold bubble with a star scores 3. Pop the whole sheet to get 10 extra points, a new sheet and a little more time. The round ends when the clock is empty.",
+  "category": "toys",
+  "tags": ["bubbles", "popping", "relaxing", "timer"],
+  "input": "drag",
+  "version": "1.0.0",
+  "poster": "poster.webp",
+  "preview": "preview.mp4",
+  "added": "2026-12-22",
+  "theme": "#3a0f38",
+  "accent": "#ff7ab8",
+  "prior": 0.55
+}
