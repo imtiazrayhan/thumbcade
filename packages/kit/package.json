@@ -1,0 +1,13 @@
+{
+  "name": "@thumbcade/kit",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Shared helpers for Thumbcade games: loop, input, audio, scaling, effects",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@thumbcade/sdk": "1.0.0"
+  }
+}

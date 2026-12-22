@@ -1,0 +1,212 @@
+---
+// The feed shell. The home page and every game page are this component.
+// A game page names its game, and the feed then starts with that game.
+import '../styles/shell.css';
+import { feedData, games, liveCategories, toFeedGame, type GameEntry } from '../data/catalog';
+import { icon, infoHtml, logoMark, similarTo } from '../feed/templates';
+
+interface Props {
+  game?: GameEntry;
+}
+
+const { game } = Astro.props;
+const data = feedData(game?.slug ?? null);
+const shown = toFeedGame(game ?? games[0]!);
+const info = infoHtml(shown, data, similarTo(shown, data.games), { h1: !!game });
+---
+
+<div id="app" data-state="loading">
+  <aside id="menu" class="panel" aria-label="Menu">
+    <div class="panel-head">
+      <a class="logo" href="/"><Fragment set:html={logoMark(30)} /><span>thumbcade</span></a>
+      <button class="icon-btn sheet-close" type="button" data-close aria-label="Close menu">
+        <Fragment set:html={icon.close} />
+      </button>
+    </div>
+    <div class="panel-scroll" tabindex="-1">
+      <label class="search">
+        <Fragment set:html={icon.search} />
+        <input id="search" type="search" placeholder="Search games" autocomplete="off" spellcheck="false" aria-label="Search games" />
+      </label>
+      <div id="results" class="minis" hidden></div>
+      <nav class="nav" aria-label="Browse games">
+        <a href="/top">Top games</a>
+        <a href="/new">New games</a>
+        {liveCategories.map((c) => <a href={`/c/${c.id}`}>{c.name}</a>)}
+      </nav>
+      <section id="liked-box" hidden>
+        <h3>Liked games</h3>
+        <div id="liked" class="minis"></div>
+      </section>
+      <section>
+        <h3>Settings</h3>
+        <label class="switch"><input id="set-left" type="checkbox" /><span>Next button on the left</span></label>
+        <label class="switch"><input id="set-mute" type="checkbox" /><span>Sound off</span></label>
+      </section>
+      <footer class="panel-foot">
+        <a href="/about">About</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </footer>
+    </div>
+  </aside>
+
+  <main id="center">
+    <div id="phone">
+      <div id="stage">
+        <div id="track"></div>
+        <header id="top">
+          <a class="logo" href="/" aria-label="Thumbcade"><Fragment set:html={logoMark(28)} /><span>thumbcade</span></a>
+          <button id="menu-btn" class="icon-btn" type="button" aria-label="Open menu" aria-controls="menu">
+            <Fragment set:html={icon.menu} />
+          </button>
+        </header>
+        <div id="hint" hidden aria-hidden="true">
+          <Fragment set:html={icon.up} />
+          <span class="h-touch">Swipe up here for the next game</span>
+          <span class="h-keys">Press J or the down arrow for the next game</span>
+        </div>
+        <div id="prompt" hidden role="dialog" aria-label="Add to Home Screen">
+          <p class="p-text"></p>
+          <div class="p-row">
+            <button class="btn" type="button">Not now</button>
+            <button class="btn primary" type="button" data-install>Add</button>
+          </div>
+        </div>
+        <div id="toast" role="status" aria-live="polite"></div>
+      </div>
+      <nav id="bar" aria-label="Game controls">
+        <button id="b-name" class="name" type="button" aria-controls="info" aria-label="About this game">
+          <span id="b-title">{shown.title}</span>
+          <span id="b-score" hidden></span>
+        </button>
+        <button id="b-like" class="icon-btn" type="button" aria-label="Like" aria-pressed="false">
+          <Fragment set:html={icon.heart} />
+        </button>
+        <button id="b-share" class="icon-btn" type="button" aria-label="Share">
+          <Fragment set:html={icon.share} />
+        </button>
+        <button id="b-mute" class="icon-btn" type="button" aria-label="Turn sound off" aria-pressed="false">
+          <span class="on"><Fragment set:html={icon.soundOn} /></span>
+          <span class="off"><Fragment set:html={icon.soundOff} /></span>
+        </button>
+        <button id="b-next" class="next" type="button" aria-label="Next game">
+          <span>Next</span>
+          <Fragment set:html={icon.up} />
+        </button>
+      </nav>
+    </div>
+    <div id="arrows">
+      <button id="a-prev" class="icon-btn" type="button" aria-label="Previous game" title="Previous game (K)">
+        <Fragment set:html={icon.up} />
+      </button>
+      <button id="a-next" class="icon-btn" type="button" aria-label="Next game" title="Next game (J)">
+        <Fragment set:html={icon.down} />
+      </button>
+    </div>
+  </main>
+
+  <aside id="info" class="panel" aria-label="About this game">
+    <div class="panel-head sheet-only">
+      <span>About this game</span>
+      <button class="icon-btn sheet-close" type="button" data-close aria-label="Close">
+        <Fragment set:html={icon.close} />
+      </button>
+    </div>
+    <div id="info-body" class="panel-scroll" tabindex="-1" set:html={info} />
+  </aside>
+
+  <div id="scrim" data-close></div>
+  <div id="rotate" role="alert">
+    <Fragment set:html={icon.phone} />
+    <p>Turn your phone upright to play.</p>
+  </div>
+</div>
+
+<noscript>
+  <p style="position:fixed;inset:auto 0 0 0;z-index:100;margin:0;padding:14px;background:#ffd23f;color:#17130a;text-align:center;font-weight:700">
+    Thumbcade needs JavaScript to run its games.
+  </p>
+</noscript>
+
+<script type="application/json" id="tc-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+
+<script is:inline>
+  // Runs while the page is still loading, before the feed code arrives.
+  // It picks the first game and starts its download at once, so the game is
+  // ready by the time the visitor can tap. Messages that the game sends in the
+  // meantime wait in a queue for the feed code.
+  (function () {
+    var d = JSON.parse(document.getElementById('tc-data').textContent);
+    var q = [];
+    function hold(e) {
+      q.push(e);
+    }
+    addEventListener('message', hold);
+
+    var first = d.forced;
+    if (!first) {
+      var st = null;
+      var fs = null;
+      try {
+        st = JSON.parse(localStorage.getItem('tc:v1'));
+        fs = JSON.parse(localStorage.getItem('tc:feed'));
+      } catch (e) {}
+      var scores = (fs && fs.data && fs.data.games) || {};
+      var rate = function (g) {
+        return scores[g.slug] ? scores[g.slug].startRate : g.prior;
+      };
+      // Games that failed the quality gate are not in the feed, if enough games are left.
+      var passed = d.games.filter(function (g) {
+        return !(scores[g.slug] && scores[g.slug].out);
+      });
+      var list = (passed.length >= Math.min(6, d.games.length) ? passed : d.games).slice().sort(function (a, b) {
+        return rate(b) - rate(a);
+      });
+      var week = 7 * 864e5;
+      var fresh = function (g) {
+        var t = st && st.skipped && st.skipped[g.slug];
+        return !(t && Date.now() - t < week);
+      };
+      // The first three slots hold the three games with the best start rate.
+      // The one this visitor saw longest ago goes first, so a second visit does not start with the same game.
+      var seen = (st && st.seen) || [];
+      var top = list.slice(0, 3).filter(fresh);
+      top.sort(function (a, b) {
+        return seen.lastIndexOf(a.slug) - seen.lastIndexOf(b.slug);
+      });
+      first = (top[0] || list.filter(fresh)[0] || list[0]).slug;
+    }
+
+    var g = d.games.filter(function (x) {
+      return x.slug === first;
+    })[0];
+    var el = document.createElement('section');
+    el.className = 'card';
+    el.dataset.slug = g.slug;
+    el.dataset.state = 'loading';
+    el.style.setProperty('--theme', g.theme);
+    el.innerHTML =
+      '<iframe class="game" sandbox="allow-scripts" allow="autoplay" title="' +
+      g.title.replace(/"/g, '&quot;') +
+      '" src="' +
+      g.src +
+      '"></iframe><div class="cover">' +
+      (g.poster ? '<img class="poster" alt="" fetchpriority="high" src="' + g.poster + '">' : '') +
+      '</div>';
+    document.getElementById('track').appendChild(el);
+    window.__tcBoot = {
+      data: d,
+      first: first,
+      el: el,
+      q: q,
+      off: function () {
+        removeEventListener('message', hold);
+      },
+    };
+  })();
+</script>
+
+<script>
+  import '../feed/main';
+</script>

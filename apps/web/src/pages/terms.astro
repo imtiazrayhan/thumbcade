@@ -1,0 +1,49 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE } from '../data/site';
+---
+
+<Page title={`Terms | ${SITE.name}`} description="The terms for the use of Thumbcade, a free website of mini games.">
+  <div class="prose">
+    <h1>Terms</h1>
+    <p class="updated">Last changed: {SITE.legalUpdated}</p>
+    <p class="lede">These terms apply when you use Thumbcade. If you do not agree with them, do not use the site.</p>
+
+    <h2>The service</h2>
+    <p>
+      Thumbcade is a free website of mini games. You can play with no account. The games and the site can change, and a
+      game can be removed at any time.
+    </p>
+
+    <h2>Fair use</h2>
+    <ul>
+      <li>Use the site for your own play. Do not copy the games to a different website.</li>
+      <li>Do not try to break the site, overload it or get access to its systems.</li>
+      <li>Do not use automatic tools to send false events or scores.</li>
+    </ul>
+
+    <h2>Ownership</h2>
+    <p>
+      The games, the art, the sounds, the code and the name Thumbcade belong to Thumbcade or to the people who made
+      them. You get permission to play the games in your browser. You do not get other rights to them.
+    </p>
+
+    <h2>Scores and data</h2>
+    <p>
+      Your scores and likes stay in your browser. If you clear your browser data or change device, they are gone.
+      Thumbcade cannot restore them.
+    </p>
+
+    <h2>No warranty</h2>
+    <p>
+      The site is supplied as it is. Thumbcade does not promise that the site is always available or free of errors. To
+      the extent that the law permits, Thumbcade is not liable for loss or damage that comes from the use of the site.
+    </p>
+
+    <h2>Changes</h2>
+    <p>These terms can change. The date at the top shows the latest change. If you continue to use the site, you accept the new terms.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about these terms: <a href={`mailto:${SITE.contact}`}>{SITE.contact}</a>.</p>
+  </div>
+</Page>

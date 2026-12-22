@@ -1,0 +1,10 @@
+{
+  "name": "@thumbcade/sdk",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "postMessage bridge between a Thumbcade game iframe and the feed shell",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

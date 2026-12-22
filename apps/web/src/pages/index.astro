@@ -1,0 +1,32 @@
+---
+import Shell from '../components/Shell.astro';
+import Base from '../layouts/Base.astro';
+import { games } from '../data/catalog';
+import { SITE } from '../data/site';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    url: new URL('/', Astro.site).href,
+    description: SITE.description,
+  },
+];
+---
+
+<Base title={`${SITE.name}: free mini games, one swipe apart`} description={SITE.description} feed preload={games[0]?.poster} schema={schema}>
+  <h1 class="sr-only">Thumbcade: free mini games in a swipe feed</h1>
+  <Shell />
+</Base>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

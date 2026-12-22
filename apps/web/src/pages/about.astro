@@ -1,0 +1,42 @@
+---
+import Page from '../layouts/Page.astro';
+import { games } from '../data/catalog';
+import { SITE } from '../data/site';
+---
+
+<Page title={`About | ${SITE.name}`} description="Thumbcade is a free website of mini games in a vertical feed. Tap to play, swipe for the next game.">
+  <div class="prose">
+    <h1>About Thumbcade</h1>
+    <p class="lede">A free website of mini games. Tap to play. Swipe for the next one.</p>
+
+    <h2>What it is</h2>
+    <p>
+      Thumbcade is a feed of small games. You open the site and the first game is ready. When the round ends, you swipe
+      up and get a different game. There is no home page to search through and no menu to learn.
+    </p>
+    <p>There are {games.length} games now, and more arrive each week.</p>
+
+    <h2>How the games are made</h2>
+    <ul>
+      <li><strong>One thumb.</strong> You can play each game with one thumb, with the phone upright.</li>
+      <li><strong>Ten seconds to understand.</strong> A game shows its rule in the first seconds of play.</li>
+      <li><strong>Short rounds.</strong> A round takes from 30 to 90 seconds.</li>
+      <li><strong>Small files.</strong> A game starts in less than one second on a normal phone.</li>
+    </ul>
+
+    <h2>No account</h2>
+    <p>
+      You do not sign up, log in or install anything. Your scores and your liked games stay in your browser, on your
+      device. Read the <a href="/privacy">privacy page</a> for the details.
+    </p>
+
+    <h2>On a computer</h2>
+    <p>
+      Thumbcade works on a computer too. Press J or the down arrow for the next game, K or the up arrow for the game
+      before, Space to start a round, and M to turn the sound off.
+    </p>
+
+    <h2>Contact</h2>
+    <p>Write to <a href={`mailto:${SITE.contact}`}>{SITE.contact}</a>.</p>
+  </div>
+</Page>

@@ -1,0 +1,16 @@
+{
+  "slug": "zap-tap",
+  "title": "Zap Tap",
+  "description": "Pads charge with lightning. Tap each bolt before its ring runs out, and do not touch the pads with a cross. The bolts come faster and faster.",
+  "howToPlay": "Bolts appear on the pads. Each bolt has a ring that gets shorter. Tap the bolt before the ring is gone to score 1 point. A very fast tap scores 2 points. Do not tap a pad with a cross. It costs a life. You also lose a life when a bolt runs out. The round ends when you lose 3 lives.",
+  "category": "reflex",
+  "tags": ["reaction", "speed", "grid", "lives"],
+  "input": "tap",
+  "version": "1.0.0",
+  "poster": "poster.webp",
+  "preview": "preview.mp4",
+  "added": "2026-12-22",
+  "theme": "#0b1233",
+  "accent": "#ffe14a",
+  "prior": 0.6
+}

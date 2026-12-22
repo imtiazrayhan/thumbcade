@@ -1,0 +1,16 @@
+{
+  "slug": "odd-spot",
+  "title": "Odd Spot",
+  "description": "One tile is not like the others. Find it and tap it before the clock runs out. The grid grows and the difference gets smaller.",
+  "howToPlay": "All the tiles show the same shape, but one tile is different. It can be turned, flipped, or have one more dot or corner. Tap the different tile to score 1 point and add time to the clock. A wrong tap takes 2 seconds away. The grid gets bigger as you score. The round ends when the clock is empty.",
+  "category": "puzzle",
+  "tags": ["spot the difference", "observation", "timer", "shapes"],
+  "input": "tap",
+  "version": "1.0.0",
+  "poster": "poster.webp",
+  "preview": "preview.mp4",
+  "added": "2026-12-22",
+  "theme": "#10302a",
+  "accent": "#ffc857",
+  "prior": 0.58
+}

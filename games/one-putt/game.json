@@ -1,0 +1,16 @@
+{
+  "slug": "one-putt",
+  "title": "One Putt",
+  "description": "Mini golf from above, one small hole at a time. Pull back, aim and let go. Each putt costs a stroke and each hole gives two back. How many holes can you sink?",
+  "howToPlay": "Put your thumb down anywhere and drag back. The ball will go the opposite way. A longer drag gives a harder putt. Let go to putt. The ball bounces off the edges and the blocks. It drops into the cup only if it is not too fast. Each putt uses 1 stroke. Each hole you sink gives 2 strokes back and scores 1 point, or 2 points if you sink it with your first putt. The round ends when you have no strokes left.",
+  "category": "physics",
+  "tags": ["golf", "aim", "bounce", "mini golf", "putting"],
+  "input": "aim",
+  "version": "1.0.0",
+  "poster": "poster.webp",
+  "preview": "preview.mp4",
+  "added": "2026-12-22",
+  "theme": "#0b2a26",
+  "accent": "#ffd95a",
+  "prior": 0.52
+}

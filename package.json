@@ -1,0 +1,39 @@
+{
+  "name": "thumbcade",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "node tools/dev.mjs",
+    "build": "npm run build:games && npm run build:web && npm run check:size",
+    "build:games": "node tools/build-games.mjs",
+    "build:web": "npm run build -w @thumbcade/web",
+    "preview": "node tools/serve.mjs",
+    "check": "npm run check:types && npm run test:api && npm run build && npm run check:contract && npm run test:e2e",
+    "check:types": "tsc -p tsconfig.json --noEmit",
+    "check:size": "node tools/check-size.mjs",
+    "check:contract": "node tools/check-contract.mjs",
+    "capture": "node tools/capture-previews.mjs",
+    "test:api": "node tools/test-api.mjs",
+    "test:e2e": "node tools/e2e.mjs",
+    "new-game": "node tools/new-game.mjs",
+    "icons": "node tools/make-icons.mjs",
+    "shot": "node tools/shot.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.41.1",
+    "@vercel/schedules": "^0.1.0"
+  }
+}

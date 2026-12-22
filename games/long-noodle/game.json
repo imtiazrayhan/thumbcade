@@ -1,0 +1,17 @@
+{
+  "slug": "long-noodle",
+  "title": "Long Noodle",
+  "description": "Steer a hungry noodle around the board. Each dumpling makes it longer and faster. Do not run into the wall or into yourself.",
+  "howToPlay": "Swipe up, down, left or right to turn the noodle. It starts to move after your first swipe. Eat a dumpling to get 1 point. The noodle grows and gets faster each time. After each 5 dumplings a star shows for a short time. The star gives 3 points. The round ends when the noodle hits a wall or its own body.",
+  "category": "arcade",
+  "tags": ["snake", "grid", "swipe", "grow"],
+  "input": "swipe",
+  "version": "1.0.0",
+  "poster": "poster.webp",
+  "preview": "preview.mp4",
+  "added": "2026-12-22",
+  "theme": "#3a1218",
+  "accent": "#ffd35c",
+  "arrows": true,
+  "prior": 0.56
+}

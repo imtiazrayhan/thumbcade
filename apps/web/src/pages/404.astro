@@ -1,0 +1,12 @@
+---
+import GameGrid from '../components/GameGrid.astro';
+import Page from '../layouts/Page.astro';
+import { games } from '../data/catalog';
+import { SITE } from '../data/site';
+---
+
+<Page title={`Page not found | ${SITE.name}`} description="This page does not exist. Play a game on Thumbcade." noindex>
+  <h1>That page is not here</h1>
+  <p class="lede">The address is wrong, or the game was removed. Here are games you can play now.</p>
+  <GameGrid games={games.slice(0, 6)} />
+</Page>

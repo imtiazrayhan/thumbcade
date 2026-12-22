@@ -1,0 +1,16 @@
+{
+  "slug": "word-tumble",
+  "title": "Word Tumble",
+  "description": "Letter tiles tumble into the tray in the wrong order. Tap them into the right order to spell the word before the clock runs out. The words get longer as you score.",
+  "howToPlay": "The tiles in the tray spell a word, but the letters are mixed. Tap a tile to move it to the next empty place in the row above. Tap a tile in the row to send it back. A correct word scores 1 point for each letter and adds 3 seconds to the clock. The round button gives you a new word, but it costs 3 seconds. The round ends when the clock is empty.",
+  "category": "word",
+  "tags": ["anagram", "letters", "spelling", "words", "clock"],
+  "input": "tap",
+  "version": "1.0.0",
+  "poster": "poster.webp",
+  "preview": "preview.mp4",
+  "added": "2026-12-22",
+  "theme": "#3a1226",
+  "accent": "#ffc24b",
+  "prior": 0.5
+}
